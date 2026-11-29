@@ -53,7 +53,10 @@ def post(e):
 def main():
     if not TOK: print('IG_ACCESS_TOKEN secret is missing'); return 1
     if os.environ.get('CHECK_ONLY') == '1':   # connection test: reads the account name, posts nothing
-        ig = user_id(); u = call('GET', f'{API}/{ig}', {'fields': 'username', 'access_token': TOK}).get('username'); print(f'Instagram OK from the cloud: @{u} (nothing posted)'); return 0
+        ig = user_id(); u = call('GET', f'{API}/{ig}', {'fields': 'username', 'access_token': TOK}).get('username'); print(f'Instagram OK from the cloud: @{u} (nothing posted)')
+        nxt = next((x for x in json.load(open('schedule.json')) if x.get('status') == 'scheduled' and x.get('cover_asset')), None)
+        if nxt: print(f"staging test ({nxt['slot']} cover): {stage(nxt, 'cover')} reachable, nothing posted")
+        return 0
     S = json.load(open('schedule.json')); now = datetime.now(IST); bad = 0; did = 0
     for e in S:
         if e.get('status') != 'scheduled': continue
