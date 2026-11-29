@@ -1,0 +1,52 @@
+"""Cloud poster for Main Batata Hoon (runs in GitHub Actions; stdlib only).
+schedule.json: [{"slot": "YYYY-MM-DD HH:MM" (IST), "title", "video_url", "cover_url", "caption", "status": "scheduled|posted|failed", ...}]
+Posts every entry whose slot has arrived (up to 6 h late), once. The video was approved by the owner before it was
+added here (the Mac-side `queue.py schedule` only adds approved videos). Tokens come from repository secrets; never printed.
+Exit code 1 on any failure so GitHub e-mails the owner.
+"""
+import json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))
+TOK, IGID = os.environ.get('IG_ACCESS_TOKEN', '').strip(), os.environ.get('IG_USER_ID', '').strip()
+API = 'https://graph.facebook.com/v27.0' if TOK.startswith('EAA') else 'https://graph.instagram.com/v27.0'
+
+def call(method, url, params):
+    data = urllib.parse.urlencode(params).encode() if method == 'POST' else None
+    if method == 'GET': url += '?' + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method), timeout=120) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Instagram API {e.code}: ' + re.sub(r'access_token=[^&\s"]+', 'access_token=<hidden>', e.read().decode()[:400]))
+
+def user_id():
+    if IGID: return IGID
+    return call('GET', f'{API}/me', {'fields': 'user_id', 'access_token': TOK})['user_id']
+
+def post(e):
+    ig = user_id(); p = {'media_type': 'REELS', 'video_url': e['video_url'], 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
+    if e.get('cover_url'): p['cover_url'] = e['cover_url']
+    cid = call('POST', f'{API}/{ig}/media', p)['id']
+    for _ in range(30):
+        time.sleep(15); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
+        if st == 'FINISHED': break
+        if st in ('ERROR', 'EXPIRED'): raise RuntimeError(f'Instagram could not process the video ({st})')
+    else: raise RuntimeError('Instagram still processing after 7.5 minutes')
+    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
+    return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
+
+def main():
+    if not TOK: print('IG_ACCESS_TOKEN secret is missing'); return 1
+    S = json.load(open('schedule.json')); now = datetime.now(IST); bad = 0; did = 0
+    for e in S:
+        if e.get('status') != 'scheduled': continue
+        when = datetime.strptime(e['slot'], '%Y-%m-%d %H:%M').replace(tzinfo=IST)
+        if when > now: continue
+        if now - when > timedelta(hours=6): e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1; continue
+        try: e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
+        except Exception as x: e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
+    json.dump(S, open('schedule.json', 'w'), ensure_ascii=False, indent=1)
+    if not did and not bad: print(f'nothing due at {now:%Y-%m-%d %H:%M} IST')
+    return 1 if bad else 0
+
+if __name__ == '__main__': sys.exit(main())
