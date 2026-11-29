@@ -1,10 +1,10 @@
 """Cloud poster for Main Batata Hoon (runs in GitHub Actions; stdlib only).
 schedule.json: [{"slot": "YYYY-MM-DD HH:MM" (IST), "title", "video_url", "cover_url", "caption", "status": "scheduled|posted|failed", ...}]
 Posts every entry whose slot has arrived (up to 6 h late), once. The video was approved by the owner before it was
-added here (the Mac-side `queue.py schedule` only adds approved videos). Tokens come from repository secrets; never printed.
+added here (the Mac-side `slot_queue.py schedule` only adds approved videos). Tokens come from repository secrets; never printed.
 Exit code 1 on any failure so GitHub e-mails the owner.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
+import json, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -23,9 +23,24 @@ def user_id():
     if IGID: return IGID
     return call('GET', f'{API}/me', {'fields': 'user_id', 'access_token': TOK})['user_id']
 
+
+def stage(e, key):
+    """the video/cover lives as a PRIVATE release asset in this repo until post time; now put it on a 3-hour public host
+    (uguu.se, auto-deletes) so Instagram can fetch it. Falls back to the old direct URL if one is stored."""
+    asset = e.get(key + '_asset')
+    if not asset: return e.get(key + '_url')
+    os.makedirs('/tmp/stage', exist_ok=True)
+    subprocess.run(['gh', 'release', 'download', e['release'], '-p', asset, '-D', '/tmp/stage', '--clobber'], check=True)
+    out = subprocess.run(['curl', '-sS', '-F', f'files[]=@/tmp/stage/{asset}', 'https://uguu.se/upload'], capture_output=True, text=True, timeout=600).stdout
+    url = json.loads(out)['files'][0]['url']
+    head = subprocess.run(['curl', '-sSIL', url], capture_output=True, text=True, timeout=60).stdout
+    if not re.search(r'^HTTP/\S+ 200', head, re.M): raise RuntimeError(f'staged file not reachable: {url}')
+    return url
+
 def post(e):
-    ig = user_id(); p = {'media_type': 'REELS', 'video_url': e['video_url'], 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
-    if e.get('cover_url'): p['cover_url'] = e['cover_url']
+    ig = user_id(); p = {'media_type': 'REELS', 'video_url': stage(e, 'video'), 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
+    cov = stage(e, 'cover')
+    if cov: p['cover_url'] = cov
     cid = call('POST', f'{API}/{ig}/media', p)['id']
     for _ in range(30):
         time.sleep(15); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
@@ -45,7 +60,9 @@ def main():
         when = datetime.strptime(e['slot'], '%Y-%m-%d %H:%M').replace(tzinfo=IST)
         if when > now: continue
         if now - when > timedelta(hours=6): e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1; continue
-        try: e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
+        try:
+            e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
+            if e.get('release'): subprocess.run(['gh', 'release', 'delete', e['release'], '-y', '--cleanup-tag'], capture_output=True)   # private copy no longer needed
         except Exception as x: e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
     json.dump(S, open('schedule.json', 'w'), ensure_ascii=False, indent=1)
     if not did and not bad: print(f'nothing due at {now:%Y-%m-%d %H:%M} IST')

@@ -28,6 +28,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
           CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only && '1' || '0' }}
         run: python3 ig_cloud_post.py
       - name: Save posting state
