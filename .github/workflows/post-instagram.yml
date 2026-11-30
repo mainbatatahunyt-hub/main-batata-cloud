@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: "32 3 * * *"    # 09:02 IST (morning carousel)
     - cron: "57 3 * * *"    # 09:27 IST (backup)
+    - cron: "2 5 * * *"     # 10:32 IST (extra slot for timely news videos)
+    - cron: "27 5 * * *"    # 10:57 IST (backup)
     - cron: "2 7 * * *"     # 12:32 IST
     - cron: "27 7 * * *"    # 12:57 IST (backup)
     - cron: "2 14 * * *"    # 19:32 IST
