@@ -13,8 +13,13 @@ on:
         description: "Only test the Instagram connection (posts nothing)"
         type: boolean
         default: true
+      notify_test:
+        description: "Also send a test update e-mail (with check_only)"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: post-instagram
   cancel-in-progress: false
@@ -30,6 +35,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_TOKEN: ${{ github.token }}
           CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only && '1' || '0' }}
+          NOTIFY_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.notify_test && '1' || '0' }}
         run: python3 ig_cloud_post.py
       - name: Save posting state
         if: always()

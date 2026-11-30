@@ -50,24 +50,46 @@ def post(e):
     mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
     return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
 
+def notify(body):
+    """owner's update e-mail: a comment on the open issue labelled "updates" (the owner opened it, so GitHub e-mails
+    every new comment to the owner). Best effort: a notification problem never fails the run."""
+    try:
+        n = subprocess.run(['gh', 'issue', 'list', '--label', 'updates', '--state', 'open', '--json', 'number', '-q', '.[0].number'], capture_output=True, text=True, timeout=60).stdout.strip()
+        if not n: print('no open "updates" issue: update not sent'); return
+        r = subprocess.run(['gh', 'issue', 'comment', n, '--body', body], capture_output=True, text=True, timeout=60)
+        print('update sent' if r.returncode == 0 else f'update not sent: {r.stderr[-200:]}')
+    except Exception as x: print(f'update not sent: {x}')
+
+def next_up(S):
+    nxt = next((x for x in sorted(S, key=lambda x: x['slot']) if x.get('status') == 'scheduled'), None)
+    return f"\n\nNext: **{nxt['slot']} IST** · {nxt.get('title', '')}" if nxt else '\n\n⚠️ Nothing else is scheduled. Approve more videos on the Mac.'
+
 def main():
-    if not TOK: print('IG_ACCESS_TOKEN secret is missing'); return 1
+    if not TOK: print('IG_ACCESS_TOKEN secret is missing'); notify('❌ **Instagram token missing** in the cloud poster. Nothing can post until it is set again.'); return 1
     if os.environ.get('CHECK_ONLY') == '1':   # connection test: reads the account name, posts nothing
         ig = user_id(); u = call('GET', f'{API}/{ig}', {'fields': 'username', 'access_token': TOK}).get('username'); print(f'Instagram OK from the cloud: @{u} (nothing posted)')
         nxt = next((x for x in json.load(open('schedule.json')) if x.get('status') == 'scheduled' and x.get('cover_asset')), None)
         if nxt: print(f"staging test ({nxt['slot']} cover): {stage(nxt, 'cover')} reachable, nothing posted")
+        if os.environ.get('NOTIFY_TEST') == '1': notify(f'✅ **Test update.** The cloud poster is connected to Instagram @{u}. Nothing was posted.' + next_up(json.load(open('schedule.json'))))
         return 0
-    S = json.load(open('schedule.json')); now = datetime.now(IST); bad = 0; did = 0
+    S = json.load(open('schedule.json')); now = datetime.now(IST); bad = 0; did = 0; msgs = []
     for e in S:
         if e.get('status') != 'scheduled': continue
         when = datetime.strptime(e['slot'], '%Y-%m-%d %H:%M').replace(tzinfo=IST)
         if when > now: continue
-        if now - when > timedelta(hours=6): e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1; continue
+        yt = f"\n- YouTube: {e['yt']}" if e.get('yt') else ''
+        if now - when > timedelta(hours=6):
+            e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1
+            msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue
         try:
             e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
             if e.get('release'): subprocess.run(['gh', 'release', 'delete', e['release'], '-y', '--cleanup-tag'], capture_output=True)   # private copy no longer needed
-        except Exception as x: e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
+            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{yt}\n\nReply to the first comments and pin the question from post.md.")
+        except Exception as x:
+            e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
+            msgs.append(f"❌ **Instagram post failed: {e['slot']} IST** · {e.get('title', '')}\nError: {e['error']}{yt}")
     json.dump(S, open('schedule.json', 'w'), ensure_ascii=False, indent=1)
+    if msgs: notify('\n\n---\n\n'.join(msgs) + next_up(S))
     if not did and not bad: print(f'nothing due at {now:%Y-%m-%d %H:%M} IST')
     return 1 if bad else 0
 
