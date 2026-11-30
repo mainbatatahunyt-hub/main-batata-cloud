@@ -24,6 +24,23 @@
   "yt": "https://youtube.com/shorts/Ag-B0IAUkF0"
  },
  {
+  "slot": "2026-12-01 09:00",
+  "kind": "carousel",
+  "title": "Carousel · RUNWAY DIKHA HI NAHI PHIR BHI LANDING?",
+  "release": "carousel-20261201-0900",
+  "slide_assets": [
+   "2026-11-29-fog-landing-c1.jpg",
+   "2026-11-29-fog-landing-c2.jpg",
+   "2026-11-29-fog-landing-c3.jpg",
+   "2026-11-29-fog-landing-c4.jpg",
+   "2026-11-29-fog-landing-c5.jpg"
+  ],
+  "caption": "Runway dikha hi nahi… phir bhi landing? 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Aapki flight kabhi kohre mein phansi hai? Best comment agle video mein!\n\n#mainbatatahoon #delhifog #aviation #hindifacts #pilot",
+  "status": "scheduled",
+  "folder": "2026-11-29-fog-landing",
+  "after_slot": "2026-11-30 19:30"
+ },
+ {
   "slot": "2026-12-01 12:30",
   "title": "Plane land hone ke baad kya hota hai? ✈️ Landing time pe, phir bhi LATE! (Part 1)",
   "release": "slot-20261201-1230",
@@ -44,6 +61,23 @@
   "status": "scheduled",
   "folder": "2026-11-29-airport-part2-turnaround",
   "yt": "https://youtube.com/shorts/n5IOt-W24As"
+ },
+ {
+  "slot": "2026-12-02 09:00",
+  "kind": "carousel",
+  "title": "Carousel · SIRF 45 MINUTE MEIN WAPAS UDAAN?",
+  "release": "carousel-20261202-0900",
+  "slide_assets": [
+   "2026-11-29-airport-part2-turnaround-c1.jpg",
+   "2026-11-29-airport-part2-turnaround-c2.jpg",
+   "2026-11-29-airport-part2-turnaround-c3.jpg",
+   "2026-11-29-airport-part2-turnaround-c4.jpg",
+   "2026-11-29-airport-part2-turnaround-c5.jpg"
+  ],
+  "caption": "Sirf 45 minute mein… wapas udaan? 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Plane khud peeche kyun nahi jaata? Guess karo! Best comment agle video mein!\n\n#mainbatatahoon #aviation #airport #hindifacts #travel",
+  "status": "scheduled",
+  "folder": "2026-11-29-airport-part2-turnaround",
+  "after_slot": "2026-12-01 19:30"
  },
  {
   "slot": "2026-12-02 12:30",
@@ -68,6 +102,23 @@
   "yt": "https://youtube.com/shorts/NF5GY083tuY"
  },
  {
+  "slot": "2026-12-03 09:00",
+  "kind": "carousel",
+  "title": "Carousel · BLACK BOX BLACK HAI HI NAHI!",
+  "release": "carousel-20261203-0900",
+  "slide_assets": [
+   "2026-12-02-black-box-orange-c1.jpg",
+   "2026-12-02-black-box-orange-c2.jpg",
+   "2026-12-02-black-box-orange-c3.jpg",
+   "2026-12-02-black-box-orange-c4.jpg",
+   "2026-12-02-black-box-orange-c5.jpg"
+  ],
+  "caption": "Black box… black hai hi nahi! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Flight mein darr kab lagta hai: take-off ya landing? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #blackbox #avgeek",
+  "status": "scheduled",
+  "folder": "2026-12-02-black-box-orange",
+  "after_slot": "2026-12-02 19:30"
+ },
+ {
   "slot": "2026-12-03 12:30",
   "title": "Kohre mein signal dikhta hi nahi… phir bhi train kaise chalti hai? 🌫️🚆",
   "release": "slot-20261203-1230",
@@ -90,6 +141,23 @@
   "yt": "https://youtube.com/shorts/C0s0zgJJ6TM"
  },
  {
+  "slot": "2026-12-04 09:00",
+  "kind": "carousel",
+  "title": "Carousel · 80 TON KA JET KHUD REVERSE NAHI?",
+  "release": "carousel-20261204-0900",
+  "slide_assets": [
+   "2026-12-03-airport-part3-pushback-takeoff-c1.jpg",
+   "2026-12-03-airport-part3-pushback-takeoff-c2.jpg",
+   "2026-12-03-airport-part3-pushback-takeoff-c3.jpg",
+   "2026-12-03-airport-part3-pushback-takeoff-c4.jpg",
+   "2026-12-03-airport-part3-pushback-takeoff-c5.jpg"
+  ],
+  "caption": "80 ton ka jet… khud reverse nahi? 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Aapka bag kabhi late aaya ya kho gaya? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #airport #avgeek",
+  "status": "scheduled",
+  "folder": "2026-12-03-airport-part3-pushback-takeoff",
+  "after_slot": "2026-12-03 19:30"
+ },
+ {
   "slot": "2026-12-04 12:30",
   "title": "Loco pilot har minute button kyun dabata hai? 🚆⏱️",
   "release": "slot-20261204-1230",
@@ -110,5 +178,90 @@
   "status": "scheduled",
   "folder": "2026-12-04-plane-tyres-nitrogen",
   "yt": "https://youtube.com/shorts/pzWHHiDJbQs"
+ },
+ {
+  "slot": "2026-12-05 09:00",
+  "kind": "carousel",
+  "title": "Carousel · PLANE KE TYRE MEIN HAWA NAHI!",
+  "release": "carousel-20261205-0900",
+  "slide_assets": [
+   "2026-12-04-plane-tyres-nitrogen-c1.jpg",
+   "2026-12-04-plane-tyres-nitrogen-c2.jpg",
+   "2026-12-04-plane-tyres-nitrogen-c3.jpg",
+   "2026-12-04-plane-tyres-nitrogen-c4.jpg",
+   "2026-12-04-plane-tyres-nitrogen-c5.jpg"
+  ],
+  "caption": "Plane ke tyre mein… hawa nahi! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Aapki pehli flight kis shehar se thi? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #avgeek #flight",
+  "status": "scheduled",
+  "folder": "2026-12-04-plane-tyres-nitrogen",
+  "after_slot": "2026-12-04 19:30"
+ },
+ {
+  "slot": "2026-12-06 09:00",
+  "kind": "carousel",
+  "title": "Carousel · SIRF 1 BAG KE LIYE PLANE WAPAS AAYA!",
+  "release": "carousel-20261206-0900",
+  "slide_assets": [
+   "2026-12-05-airport-part4-baggage-c1.jpg",
+   "2026-12-05-airport-part4-baggage-c2.jpg",
+   "2026-12-05-airport-part4-baggage-c3.jpg",
+   "2026-12-05-airport-part4-baggage-c4.jpg",
+   "2026-12-05-airport-part4-baggage-c5.jpg"
+  ],
+  "caption": "Sirf 1 bag ke liye… plane wapas aaya! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Airport pe sabse lamba intezaar kahaan karna pada? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #airport #travel",
+  "status": "scheduled",
+  "folder": "2026-12-05-airport-part4-baggage",
+  "after_slot": "2026-12-05 19:30"
+ },
+ {
+  "slot": "2026-12-07 09:00",
+  "kind": "carousel",
+  "title": "Carousel · PATRI KE NEECHE PATHAR KYUN?",
+  "release": "carousel-20261207-0900",
+  "slide_assets": [
+   "2026-12-06-rail-ballast-stones-c1.jpg",
+   "2026-12-06-rail-ballast-stones-c2.jpg",
+   "2026-12-06-rail-ballast-stones-c3.jpg",
+   "2026-12-06-rail-ballast-stones-c4.jpg",
+   "2026-12-06-rail-ballast-stones-c5.jpg"
+  ],
+  "caption": "Patri ke neeche… pathar kyun? 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Aapke ghar ke paas se kaunsi train guzarti hai? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #indianrailways #railfans #engineering",
+  "status": "scheduled",
+  "folder": "2026-12-06-rail-ballast-stones",
+  "after_slot": "2026-12-06 19:30"
+ },
+ {
+  "slot": "2026-12-08 09:00",
+  "kind": "carousel",
+  "title": "Carousel · PLANE KA TOILET KACHRA KAHAN JAATA?",
+  "release": "carousel-20261208-0900",
+  "slide_assets": [
+   "2026-12-07-airport-part5-toilet-waste-c1.jpg",
+   "2026-12-07-airport-part5-toilet-waste-c2.jpg",
+   "2026-12-07-airport-part5-toilet-waste-c3.jpg",
+   "2026-12-07-airport-part5-toilet-waste-c4.jpg",
+   "2026-12-07-airport-part5-toilet-waste-c5.jpg"
+  ],
+  "caption": "Plane ka toilet… kachra kahan jaata? 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Flight mein window seat ya aisle? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #airport #travel",
+  "status": "scheduled",
+  "folder": "2026-12-07-airport-part5-toilet-waste",
+  "after_slot": "2026-12-07 19:30"
+ },
+ {
+  "slot": "2026-12-09 09:00",
+  "kind": "carousel",
+  "title": "Carousel · DONO ENGINE BAND PHIR BHI SAB BACHE!",
+  "release": "carousel-20261209-0900",
+  "slide_assets": [
+   "2026-12-08-bird-strike-c1.jpg",
+   "2026-12-08-bird-strike-c2.jpg",
+   "2026-12-08-bird-strike-c3.jpg",
+   "2026-12-08-bird-strike-c4.jpg",
+   "2026-12-08-bird-strike-c5.jpg"
+  ],
+  "caption": "Dono engine band… phir bhi sab bache! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Kabhi plane mein turbulence feel kiya hai? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #avgeek #pilot",
+  "status": "scheduled",
+  "folder": "2026-12-08-bird-strike",
+  "after_slot": "2026-12-08 19:30"
  }
 ]
