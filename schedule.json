@@ -294,5 +294,22 @@
   "status": "scheduled",
   "folder": "2026-12-09-airport-part6-night",
   "after_slot": "2026-12-09 19:30"
+ },
+ {
+  "slot": "2026-12-11 09:00",
+  "kind": "carousel",
+  "title": "Carousel · EK LADKA: BHAKTIRAM BANA BAPA SITARAM!",
+  "release": "carousel-20261211-0900",
+  "slide_assets": [
+   "2026-12-10-bapa-sitaram-c1.jpg",
+   "2026-12-10-bapa-sitaram-c2.jpg",
+   "2026-12-10-bapa-sitaram-c3.jpg",
+   "2026-12-10-bapa-sitaram-c4.jpg",
+   "2026-12-10-bapa-sitaram-c5.jpg"
+  ],
+  "caption": "Ek ladka: bhaktiram… bana bapa sitaram! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Comment mein likho \"Bapa Sitaram\" aur batao aap kahan se ho? Best comment agle video mein!\n\n#bapasitaram #bagdana #saurashtra #mainbatatahoon #hindifacts",
+  "status": "scheduled",
+  "folder": "2026-12-10-bapa-sitaram",
+  "after_slot": "2026-12-10 19:30"
  }
 ]
