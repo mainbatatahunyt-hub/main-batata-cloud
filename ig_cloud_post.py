@@ -24,10 +24,10 @@ def user_id():
     return call('GET', f'{API}/me', {'fields': 'user_id', 'access_token': TOK})['user_id']
 
 
-def stage(e, key):
-    """the video/cover lives as a PRIVATE release asset in this repo until post time; now put it on a 3-hour public host
-    (uguu.se, auto-deletes) so Instagram can fetch it. Falls back to the old direct URL if one is stored."""
-    asset = e.get(key + '_asset')
+def stage(e, key, asset=None):
+    """the video/cover/slide lives as a PRIVATE release asset in this repo until post time; now put it on a 3-hour public
+    host (uguu.se, auto-deletes) so Instagram can fetch it. Falls back to the old direct URL if one is stored."""
+    asset = asset or e.get(key + '_asset')
     if not asset: return e.get(key + '_url')
     os.makedirs('/tmp/stage', exist_ok=True)
     subprocess.run(['gh', 'release', 'download', e['release'], '-p', asset, '-D', '/tmp/stage', '--clobber'], check=True)
@@ -37,7 +37,26 @@ def stage(e, key):
     if not re.search(r'^HTTP/\S+ 200', head, re.M): raise RuntimeError(f'staged file not reachable: {url}')
     return url
 
+def wait_ready(cid, limit=30):
+    for _ in range(limit):
+        time.sleep(15 if limit > 10 else 5); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
+        if st == 'FINISHED': return
+        if st in ('ERROR', 'EXPIRED'): raise RuntimeError(f'Instagram could not process the media ({st})')
+    raise RuntimeError('Instagram still processing')
+
+def post_carousel(e):
+    """Instagram carousel: one image container per slide, then a CAROUSEL container, then publish"""
+    ig = user_id(); kids = []
+    for a in e['slide_assets']:
+        kids.append(call('POST', f'{API}/{ig}/media', {'image_url': stage(e, 'slide', a), 'is_carousel_item': 'true', 'access_token': TOK})['id'])
+    for k in kids: wait_ready(k, 8)
+    cid = call('POST', f'{API}/{ig}/media', {'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': e['caption'][:2200], 'access_token': TOK})['id']
+    wait_ready(cid, 8)
+    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
+    return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
+
 def post(e):
+    if e.get('kind') == 'carousel': return post_carousel(e)
     ig = user_id(); p = {'media_type': 'REELS', 'video_url': stage(e, 'video'), 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
     cov = stage(e, 'cover')
     if cov: p['cover_url'] = cov
@@ -78,13 +97,18 @@ def main():
         when = datetime.strptime(e['slot'], '%Y-%m-%d %H:%M').replace(tzinfo=IST)
         if when > now: continue
         yt = f"\n- YouTube: {e['yt']}" if e.get('yt') else ''
+        if e.get('kind') == 'carousel' and e.get('after_slot'):
+            v = next((x for x in S if x['slot'] == e['after_slot']), None)
+            if not v or v.get('status') != 'posted':
+                e['status'] = 'held'; e['note'] = f"video {e['after_slot']} is not posted yet"; bad += 1
+                msgs.append(f"⏸️ **Carousel held: {e['slot']} IST** · {e.get('title', '')}\nThe video it recaps ({e['after_slot']}) is not posted, so the carousel would point to a missing video. Post it from the Mac when ready."); continue
         if now - when > timedelta(hours=6):
             e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1
             msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue
         try:
             e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
             if e.get('release'): subprocess.run(['gh', 'release', 'delete', e['release'], '-y', '--cleanup-tag'], capture_output=True)   # private copy no longer needed
-            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{yt}\n\nReply to the first comments and pin the question from post.md.")
+            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{yt}\n\n" + ('Carousel is live. Pin the question as the first comment.' if e.get('kind') == 'carousel' else 'Reply to the first comments and pin the question from post.md.'))
         except Exception as x:
             e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
             msgs.append(f"❌ **Instagram post failed: {e['slot']} IST** · {e.get('title', '')}\nError: {e['error']}{yt}")
