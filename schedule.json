@@ -263,5 +263,22 @@
   "status": "scheduled",
   "folder": "2026-12-08-bird-strike",
   "after_slot": "2026-12-08 19:30"
+ },
+ {
+  "slot": "2026-12-10 09:00",
+  "kind": "carousel",
+  "title": "Carousel · RAAT KO PLANE SOTA HI NAHI!",
+  "release": "carousel-20261210-0900",
+  "slide_assets": [
+   "2026-12-09-airport-part6-night-c1.jpg",
+   "2026-12-09-airport-part6-night-c2.jpg",
+   "2026-12-09-airport-part6-night-c3.jpg",
+   "2026-12-09-airport-part6-night-c4.jpg",
+   "2026-12-09-airport-part6-night-c5.jpg"
+  ],
+  "caption": "Raat ko plane… sota hi nahi! 🤯\n\nSwipe karo 👉 poora sach 5 slides mein.\n🎬 Full video profile pe!\n🔖 Save karo, baad mein kaam aayega.\n\n💬 Aapki sabse jaldi wali flight kitne baje ki thi? Best comment agle video mein!\n\n#mainbatatahoon #hindifacts #aviation #airport #aviationfacts",
+  "status": "scheduled",
+  "folder": "2026-12-09-airport-part6-night",
+  "after_slot": "2026-12-09 19:30"
  }
 ]
