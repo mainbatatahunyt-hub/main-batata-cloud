@@ -9,6 +9,9 @@ from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 TOK, IGID = os.environ.get('IG_ACCESS_TOKEN', '').strip(), os.environ.get('IG_USER_ID', '').strip()
+FB_PAGE, FB_TOK = os.environ.get('FB_PAGE_ID', '').strip(), os.environ.get('FB_PAGE_TOKEN', '').strip()   # optional: Facebook Page cross-post
+FB = 'https://graph.facebook.com/v26.0'
+STAGED = {}   # (release, asset) -> 3 h public URL, reused by the Facebook post
 API = 'https://graph.facebook.com/v27.0' if TOK.startswith('EAA') else 'https://graph.instagram.com/v27.0'
 
 def call(method, url, params):
@@ -29,12 +32,14 @@ def stage(e, key, asset=None):
     host (uguu.se, auto-deletes) so Instagram can fetch it. Falls back to the old direct URL if one is stored."""
     asset = asset or e.get(key + '_asset')
     if not asset: return e.get(key + '_url')
+    if (e.get('release'), asset) in STAGED: return STAGED[(e.get('release'), asset)]
     os.makedirs('/tmp/stage', exist_ok=True)
     subprocess.run(['gh', 'release', 'download', e['release'], '-p', asset, '-D', '/tmp/stage', '--clobber'], check=True)
     out = subprocess.run(['curl', '-sS', '-F', f'files[]=@/tmp/stage/{asset}', 'https://uguu.se/upload'], capture_output=True, text=True, timeout=600).stdout
     url = json.loads(out)['files'][0]['url']
     head = subprocess.run(['curl', '-sSIL', url], capture_output=True, text=True, timeout=60).stdout
     if not re.search(r'^HTTP/\S+ 200', head, re.M): raise RuntimeError(f'staged file not reachable: {url}')
+    STAGED[(e.get('release'), asset)] = url
     return url
 
 def wait_ready(cid, limit=30):
@@ -69,6 +74,26 @@ def post(e):
     mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
     return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
 
+def fb(method, path, params, headers=None, url=None):
+    data = urllib.parse.urlencode(params).encode() if method == 'POST' else None
+    u = url or (f'{FB}/{path}' + ('?' + urllib.parse.urlencode(params) if method == 'GET' else ''))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, data=data if not url else b'', method=method, headers=headers or {}), timeout=180) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as x:
+        raise RuntimeError(f'Facebook API {x.code}: ' + re.sub(r'access_token=[^&\s"]+', 'access_token=<hidden>', x.read().decode()[:400]))
+
+def post_facebook(e):
+    """same video/carousel on the Facebook Page: a Reel (video_reels, hosted file_url) or a multi-photo post"""
+    if e.get('kind') == 'carousel':
+        ids = [fb('POST', f'{FB_PAGE}/photos', {'url': stage(e, 'slide', a), 'published': 'false', 'access_token': FB_TOK})['id'] for a in e['slide_assets']]
+        p = {'message': e['caption'][:5000], 'access_token': FB_TOK}
+        for i, x in enumerate(ids): p[f'attached_media[{i}]'] = json.dumps({'media_fbid': x})
+        return 'https://www.facebook.com/' + fb('POST', f'{FB_PAGE}/feed', p)['id']
+    st = fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'start', 'access_token': FB_TOK}); vid = st['video_id']
+    fb('POST', None, {}, headers={'Authorization': f'OAuth {FB_TOK}', 'file_url': stage(e, 'video')}, url=st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v26.0/{vid}')
+    fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED', 'description': e['caption'][:5000], 'access_token': FB_TOK})
+    return f'https://www.facebook.com/reel/{vid}'
+
 def notify(body):
     """owner's update e-mail: a comment on the open issue labelled "updates" (the owner opened it, so GitHub e-mails
     every new comment to the owner). Best effort: a notification problem never fails the run."""
@@ -89,7 +114,11 @@ def main():
         ig = user_id(); u = call('GET', f'{API}/{ig}', {'fields': 'username', 'access_token': TOK}).get('username'); print(f'Instagram OK from the cloud: @{u} (nothing posted)')
         nxt = next((x for x in json.load(open('schedule.json')) if x.get('status') == 'scheduled' and x.get('cover_asset')), None)
         if nxt: print(f"staging test ({nxt['slot']} cover): {stage(nxt, 'cover')} reachable, nothing posted")
-        if os.environ.get('NOTIFY_TEST') == '1': notify(f'✅ **Test update.** The cloud poster is connected to Instagram @{u}. Nothing was posted.' + next_up(json.load(open('schedule.json'))))
+        fbline = ''
+        if FB_PAGE and FB_TOK:
+            n = fb('GET', FB_PAGE, {'fields': 'name', 'access_token': FB_TOK}).get('name'); print(f'Facebook OK from the cloud: Page "{n}" (nothing posted)'); fbline = f' Facebook Page "{n}" is connected too.'
+        else: print('Facebook: not connected yet (no FB_PAGE_ID / FB_PAGE_TOKEN secrets)')
+        if os.environ.get('NOTIFY_TEST') == '1': notify(f'✅ **Test update.** The cloud poster is connected to Instagram @{u}.{fbline} Nothing was posted.' + next_up(json.load(open('schedule.json'))))
         return 0
     S = json.load(open('schedule.json')); now = datetime.now(IST); bad = 0; did = 0; msgs = []
     for e in S:
@@ -107,8 +136,12 @@ def main():
             msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue
         try:
             e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
+            fbl = ''
+            if FB_PAGE and FB_TOK:
+                try: e['fb'] = post_facebook(e); fbl = f"\n- Facebook: {e['fb']}"; print(f"facebook {e['slot']}: {e['fb']}")
+                except Exception as x: e['fb_error'] = str(x)[:300]; bad += 1; fbl = f"\n- ❌ Facebook failed: {e['fb_error']}"; print(f"FACEBOOK FAILED {e['slot']}: {x}")
             if e.get('release'): subprocess.run(['gh', 'release', 'delete', e['release'], '-y', '--cleanup-tag'], capture_output=True)   # private copy no longer needed
-            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{yt}\n\n" + ('Carousel is live. Pin the question as the first comment.' if e.get('kind') == 'carousel' else 'Reply to the first comments and pin the question from post.md.'))
+            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{fbl}{yt}\n\n" + ('Carousel is live. Pin the question as the first comment.' if e.get('kind') == 'carousel' else 'Reply to the first comments and pin the question from post.md.'))
         except Exception as x:
             e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
             msgs.append(f"❌ **Instagram post failed: {e['slot']} IST** · {e.get('title', '')}\nError: {e['error']}{yt}")
