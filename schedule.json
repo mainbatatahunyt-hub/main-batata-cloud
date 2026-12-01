@@ -443,5 +443,16 @@
   "status": "scheduled",
   "folder": "2026-12-10-bapa-sitaram",
   "after_slot": "2026-12-10 19:30"
+ },
+ {
+  "slot": "2026-12-11 12:30",
+  "title": "ATM ne paisa kaata par nikla nahi? Bank aapko roz ₹100 dega! 🏧💸",
+  "release": "slot-20261211-1230",
+  "video_asset": "video-ig.mp4",
+  "cover_asset": "cover.jpg",
+  "caption": "Kya aap jaante hain, ATM ne paisa kaata, nikla nahi, aur bank ne der ki, toh roz ₹100 milenge? 🤯 Main batata hoon 🥔\nRBI ka niyam (20 Sep 2019, lagu 15 Oct 2019): failed ATM transaction ka paisa bank ko 5 din (T+5) ke andar khud lautana hai. Twist: uske baad har din ki deri ke ₹100, aapke khaate mein, bina maange! ✅\nPaisa nahi aaya? Pehle bank mein shikayat, 30 din mein hal nahi toh RBI ka portal: cms.rbi.org.in\n(Ye RBI ke niyam ki jaankari hai, financial salah nahi.)\n🏧 Aur raaz 👉 profile pe!\n🔖 Save karo, baad mein kaam aayega!\n👇 Kabhi ATM ne paisa kaata hai?\n\n#mainbatatahoon #hindifacts #rbi #atm #banking",
+  "status": "scheduled",
+  "folder": "2026-12-11-atm-failed-refund-rbi",
+  "yt": null
  }
 ]
