@@ -33,9 +33,7 @@ def stage(e, key, asset=None):
     asset = asset or e.get(key + '_asset')
     if not asset: return e.get(key + '_url')
     if (e.get('release'), asset) in STAGED: return STAGED[(e.get('release'), asset)]
-    os.makedirs('/tmp/stage', exist_ok=True)
-    subprocess.run(['gh', 'release', 'download', e['release'], '-p', asset, '-D', '/tmp/stage', '--clobber'], check=True)
-    f = f'/tmp/stage/{asset}'; errs = []
+    f = fetch(e, asset); errs = []
     # 3-hour host first (uguu.se); if it refuses the runner (seen 2026-12-02), a 1-hour litterbox link as backup
     hosts = [('uguu', ['curl', '-sS', '-m', '300', '-F', f'files[]=@{f}', 'https://uguu.se/upload'], lambda o: json.loads(o)['files'][0]['url']),
              ('litterbox', ['curl', '-sS', '-m', '300', '-F', 'reqtype=fileupload', '-F', 'time=1h', '-F', f'fileToUpload=@{f}', 'https://litterbox.catbox.moe/resources/internals/api.php'],
@@ -67,12 +65,35 @@ def post_carousel(e):
     mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']; e['ig_media_id'] = mid
     return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
 
+def fetch(e, asset):
+    os.makedirs('/tmp/stage', exist_ok=True)
+    subprocess.run(['gh', 'release', 'download', e['release'], '-p', asset, '-D', '/tmp/stage', '--clobber'], check=True)
+    return f'/tmp/stage/{asset}'
+
+def resumable(ig, e, p):
+    """upload the video bytes straight to Instagram (no public host needed): container with upload_type=resumable, then
+    POST the file to the returned rupload URI"""
+    f = fetch(e, e['video_asset']); size = os.path.getsize(f)
+    q = {k: v for k, v in p.items() if k != 'video_url'}; q['upload_type'] = 'resumable'
+    r = call('POST', f'{API}/{ig}/media', q); uri = r.get('uri') or f"https://rupload.facebook.com/ig-api-upload/v21.0/{r['id']}"
+    with open(f, 'rb') as fh: data = fh.read()
+    req = urllib.request.Request(uri, data=data, method='POST', headers={'Authorization': f'OAuth {TOK}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as resp: out = json.loads(resp.read())
+    except urllib.error.HTTPError as x: raise RuntimeError('resumable upload: ' + x.read().decode()[:300])
+    if not out.get('success', True): raise RuntimeError(f'resumable upload: {out}')
+    print('video uploaded straight to Instagram (resumable)'); return r['id']
+
 def post(e):
     if e.get('kind') == 'carousel': return post_carousel(e)
-    ig = user_id(); p = {'media_type': 'REELS', 'video_url': stage(e, 'video'), 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
-    cov = stage(e, 'cover')
+    ig = user_id(); p = {'media_type': 'REELS', 'caption': e['caption'][:2200], 'share_to_feed': 'true', 'access_token': TOK}
+    try: cov = stage(e, 'cover')
+    except Exception as x: cov = None; print(f'cover not staged ({str(x)[:120]}); using the hook frame'); p['thumb_offset'] = '1200'
     if cov: p['cover_url'] = cov
-    cid = call('POST', f'{API}/{ig}/media', p)['id']
+    try: vurl = stage(e, 'video')
+    except Exception as x: vurl = None; print(f'video not staged ({str(x)[:120]}); uploading it straight to Instagram')
+    if vurl: p['video_url'] = vurl; cid = call('POST', f'{API}/{ig}/media', p)['id']
+    else: cid = resumable(ig, e, p)
     for _ in range(30):
         time.sleep(15); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
         if st == 'FINISHED': break
@@ -142,7 +163,9 @@ def main():
     if os.environ.get('CHECK_ONLY') == '1':   # connection test: reads the account name, posts nothing
         ig = user_id(); u = call('GET', f'{API}/{ig}', {'fields': 'username', 'access_token': TOK}).get('username'); print(f'Instagram OK from the cloud: @{u} (nothing posted)')
         nxt = next((x for x in json.load(open('schedule.json')) if x.get('status') == 'scheduled' and x.get('cover_asset')), None)
-        if nxt: print(f"staging test ({nxt['slot']} cover): {stage(nxt, 'cover')} reachable, nothing posted")
+        if nxt:
+            try: print(f"staging test ({nxt['slot']} cover): {stage(nxt, 'cover')} reachable, nothing posted")
+            except Exception as x: print(f"staging test FAILED ({str(x)[:200]}); reels will upload straight to Instagram, carousels need the Mac")
         fbline = ''
         if FB_PAGE and FB_TOK:
             n = fb('GET', FB_PAGE, {'fields': 'name', 'access_token': FB_TOK}).get('name'); print(f'Facebook OK from the cloud: Page "{n}" (nothing posted)'); fbline = f' Facebook Page "{n}" is connected too.'
