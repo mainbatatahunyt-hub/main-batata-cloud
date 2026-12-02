@@ -105,8 +105,8 @@ def post(e):
 # Comment keyword → DM (owner, 2026-12-02: "post them and set up all"): right after a post goes live, our account adds the
 # keyword comment; the owner pins it in the app (the API can't pin). The Mac's dm_keyword.py answers the keyword with a DM.
 # An entry can set "first_comment": "<text>" or null to override.
-KW_PILOT = "💬 Comment karo PILOT 👇 DM mein milega: Pehli Flight Checklist ✈️ (free)"
-KW_TRAIN = "💬 Comment karo TRAIN 👇 DM mein milega: Train Safar Checklist 🚆 (refund, tatkal, RAC)"
+KW_PILOT = "Pehli flight ki poori checklist chahiye?\n\nComment mein PILOT likhiye, hum aapko DM mein bhej denge."
+KW_TRAIN = "Train safar ki zaroori checklist chahiye?\n\nComment mein TRAIN likhiye, hum aapko DM mein bhej denge."
 def first_comment(e):
     if 'first_comment' in e: return e['first_comment']
     if '-gu-' in (e.get('folder') or ''): return None
