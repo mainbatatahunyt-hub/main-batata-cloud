@@ -57,7 +57,7 @@ def post_carousel(e):
     for k in kids: wait_ready(k, 8)
     cid = call('POST', f'{API}/{ig}/media', {'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': e['caption'][:2200], 'access_token': TOK})['id']
     wait_ready(cid, 8)
-    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
+    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']; e['ig_media_id'] = mid
     return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
 
 def post(e):
@@ -71,8 +71,30 @@ def post(e):
         if st == 'FINISHED': break
         if st in ('ERROR', 'EXPIRED'): raise RuntimeError(f'Instagram could not process the video ({st})')
     else: raise RuntimeError('Instagram still processing after 7.5 minutes')
-    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']
+    mid = call('POST', f'{API}/{ig}/media_publish', {'creation_id': cid, 'access_token': TOK})['id']; e['ig_media_id'] = mid
     return call('GET', f'{API}/{mid}', {'fields': 'permalink', 'access_token': TOK}).get('permalink')
+
+# Comment keyword → DM (owner, 2026-12-02: "post them and set up all"): right after a post goes live, our account adds the
+# keyword comment; the owner pins it in the app (the API can't pin). The Mac's dm_keyword.py answers the keyword with a DM.
+# An entry can set "first_comment": "<text>" or null to override.
+KW_PILOT = "💬 Comment karo PILOT 👇 DM mein milega: Pehli Flight Checklist ✈️ (free)"
+KW_TRAIN = "💬 Comment karo TRAIN 👇 DM mein milega: Train Safar Checklist 🚆 (refund, tatkal, RAC)"
+def first_comment(e):
+    if 'first_comment' in e: return e['first_comment']
+    if '-gu-' in (e.get('folder') or ''): return None
+    TR = ('train', 'railway', 'loco', 'tatkal', 'irctc', 'vande bharat', 'rajdhani', 'patri', 'e-ticket', '🚆')
+    PL = ('plane', 'flight', 'airport', 'runway', 'turbulence', 'black box', 'aviation', 'cockpit', 'aeroplane', 'jet', '✈')
+    head = ' '.join([e.get('title') or '', e.get('folder') or '']).lower()     # title + folder decide first ("loco pilot" is a train)
+    if any(w in head for w in TR): return KW_TRAIN
+    if any(w in head for w in PL) or 'pilot' in head: return KW_PILOT
+    body = (e.get('caption') or '')[:300].lower(); nt = sum(body.count(w) for w in TR); np_ = sum(body.count(w) for w in PL)
+    return KW_TRAIN if nt > np_ and nt else KW_PILOT if np_ else None
+
+def add_first_comment(e):
+    fc = first_comment(e)
+    if not fc or not e.get('ig_media_id'): return ''
+    try: e['first_comment_id'] = call('POST', f"{API}/{e['ig_media_id']}/comments", {'message': fc, 'access_token': TOK})['id']; return '\n- 💬 Keyword comment added. **Pin it**: open the post → comments → long-press our comment → 📌'
+    except Exception as x: e['first_comment_error'] = str(x)[:200]; return f"\n- ⚠️ Keyword comment failed: {e['first_comment_error']}"
 
 def fb(method, path, params, headers=None, url=None):
     data = urllib.parse.urlencode(params).encode() if method == 'POST' else None
@@ -136,12 +158,13 @@ def main():
             msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue
         try:
             e['ig'] = post(e); e['status'] = 'posted'; e['posted_at'] = now.strftime('%Y-%m-%d %H:%M'); did += 1; print(f"posted {e['slot']} {e['title']}: {e['ig']}")
+            fcl = add_first_comment(e)
             fbl = ''
             if FB_PAGE and FB_TOK:
                 try: e['fb'] = post_facebook(e); fbl = f"\n- Facebook: {e['fb']}"; print(f"facebook {e['slot']}: {e['fb']}")
                 except Exception as x: e['fb_error'] = str(x)[:300]; bad += 1; fbl = f"\n- ❌ Facebook failed: {e['fb_error']}"; print(f"FACEBOOK FAILED {e['slot']}: {x}")
             if e.get('release'): subprocess.run(['gh', 'release', 'delete', e['release'], '-y', '--cleanup-tag'], capture_output=True)   # private copy no longer needed
-            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{fbl}{yt}\n\n" + ('Carousel is live. Pin the question as the first comment.' if e.get('kind') == 'carousel' else 'Reply to the first comments and pin the question from post.md.'))
+            msgs.append(f"✅ **Posted: {e['slot']} IST** · {e.get('title', '')}\n- Instagram: {e['ig']}{fcl}{fbl}{yt}\n\n" + ('Carousel is live. Pin the question as the first comment.' if e.get('kind') == 'carousel' else 'Reply to the first comments and pin the question from post.md.'))
         except Exception as x:
             e['status'] = 'failed'; e['error'] = str(x)[:400]; bad += 1; print(f"FAILED {e['slot']} {e['title']}: {x}")
             msgs.append(f"❌ **Instagram post failed: {e['slot']} IST** · {e.get('title', '')}\nError: {e['error']}{yt}")
