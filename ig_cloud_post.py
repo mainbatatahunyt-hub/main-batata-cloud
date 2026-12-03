@@ -34,6 +34,12 @@ def stage(e, key, asset=None):
     if not asset: return e.get(key + '_url')
     if (e.get('release'), asset) in STAGED: return STAGED[(e.get('release'), asset)]
     f = fetch(e, asset); errs = []
+    if FB_PAGE and FB_TOK and asset.lower().endswith(('.jpg', '.jpeg', '.png')):   # 2026-12-03: uguu offline, litterbox 403
+        try:
+            out = subprocess.run(['curl', '-4', '-sS', '-m', '120', '-F', f'source=@{f}', '-F', 'published=false', '-F', f'access_token={FB_TOK}', f'{FB}/{FB_PAGE}/photos'], capture_output=True, text=True).stdout
+            pid = json.loads(out)['id']; imgs = fb('GET', pid, {'fields': 'images', 'access_token': FB_TOK})['images']
+            url = max(imgs, key=lambda i: i.get('width', 0))['source']; STAGED[(e.get('release'), asset)] = url; print('staged image on the Facebook Page (unpublished)'); return url
+        except Exception as x: errs.append(f'fbphoto: {str(x)[:140]}')
     # 3-hour host first (uguu.se); if it refuses the runner (seen 2026-12-02), a 1-hour litterbox link as backup
     hosts = [('uguu', ['curl', '-4', '-sS', '-m', '300', '-F', f'files[]=@{f}', 'https://uguu.se/upload'], lambda o: json.loads(o)['files'][0]['url']),
              ('litterbox', ['curl', '-4', '-sS', '-m', '300', '-F', 'reqtype=fileupload', '-F', 'time=1h', '-F', f'fileToUpload=@{f}', 'https://litterbox.catbox.moe/resources/internals/api.php'],
@@ -76,12 +82,10 @@ def resumable(ig, e, p):
     f = fetch(e, e['video_asset']); size = os.path.getsize(f)
     q = {k: v for k, v in p.items() if k != 'video_url'}; q['upload_type'] = 'resumable'
     r = call('POST', f'{API}/{ig}/media', q); uri = r.get('uri') or f"https://rupload.facebook.com/ig-api-upload/v21.0/{r['id']}"
-    with open(f, 'rb') as fh: data = fh.read()
-    req = urllib.request.Request(uri, data=data, method='POST', headers={'Authorization': f'OAuth {TOK}', 'offset': '0', 'file_size': str(size), 'Content-Type': 'application/octet-stream'})
-    try:
-        with urllib.request.urlopen(req, timeout=600) as resp: out = json.loads(resp.read())
-    except urllib.error.HTTPError as x: raise RuntimeError('resumable upload: ' + x.read().decode()[:300])
-    if not out.get('success', True): raise RuntimeError(f'resumable upload: {out}')
+    res = subprocess.run(['curl', '-4', '-sS', '-m', '900', '-X', 'POST', uri, '-H', f'Authorization: OAuth {TOK}', '-H', 'offset: 0', '-H', f'file_size: {size}', '--data-binary', f'@{f}'], capture_output=True, text=True)
+    try: out = json.loads(res.stdout)
+    except Exception: raise RuntimeError('resumable upload: ' + (res.stdout or res.stderr)[:300])
+    if not out.get('success'): raise RuntimeError(f'resumable upload: {str(out)[:300]}')
     print('video uploaded straight to Instagram (resumable)'); return r['id']
 
 def post(e):
@@ -90,10 +94,9 @@ def post(e):
     try: cov = stage(e, 'cover')
     except Exception as x: cov = None; print(f'cover not staged ({str(x)[:120]}); using the hook frame'); p['thumb_offset'] = '1200'
     if cov: p['cover_url'] = cov
-    try: vurl = stage(e, 'video')
-    except Exception as x: vurl = None; print(f'video not staged ({str(x)[:120]}); uploading it straight to Instagram')
-    if vurl: p['video_url'] = vurl; cid = call('POST', f'{API}/{ig}/media', p)['id']
-    else: cid = resumable(ig, e, p)
+    try: cid = resumable(ig, e, p)                     # straight to Instagram, no outside host (2026-12-03)
+    except Exception as x:
+        print(f'direct upload failed ({str(x)[:160]}); trying a hosted link'); p['video_url'] = stage(e, 'video'); cid = call('POST', f'{API}/{ig}/media', p)['id']
     for _ in range(30):
         time.sleep(15); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
         if st == 'FINISHED': break
@@ -140,7 +143,9 @@ def post_facebook(e):
         for i, x in enumerate(ids): p[f'attached_media[{i}]'] = json.dumps({'media_fbid': x})
         return 'https://www.facebook.com/' + fb('POST', f'{FB_PAGE}/feed', p)['id']
     st = fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'start', 'access_token': FB_TOK}); vid = st['video_id']
-    fb('POST', None, {}, headers={'Authorization': f'OAuth {FB_TOK}', 'file_url': stage(e, 'video')}, url=st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v26.0/{vid}')
+    f = fetch(e, e['video_asset']); up = st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v26.0/{vid}'
+    res = subprocess.run(['curl', '-4', '-sS', '-m', '900', '-X', 'POST', up, '-H', f'Authorization: OAuth {FB_TOK}', '-H', 'offset: 0', '-H', f'file_size: {os.path.getsize(f)}', '--data-binary', f'@{f}'], capture_output=True, text=True)
+    if '"success":true' not in res.stdout.replace(' ', ''): raise RuntimeError('facebook upload: ' + (res.stdout or res.stderr)[:200])
     fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED', 'description': e['caption'][:5000], 'access_token': FB_TOK})
     return f'https://www.facebook.com/reel/{vid}'
 
