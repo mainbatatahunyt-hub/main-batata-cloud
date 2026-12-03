@@ -177,9 +177,10 @@
    "2026-12-02-black-box-orange-c5.jpg"
   ],
   "caption": "Plane ka black box asal mein black kyun nahi hota?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Flight mein darr kab lagta hai: take-off ya landing?\n\n#blackbox #flightrecorder #aviation #hindifacts #mainbatatahoon",
-  "status": "scheduled",
+  "status": "failed",
   "folder": "2026-12-02-black-box-orange",
-  "after_slot": "2026-12-02 19:30"
+  "after_slot": "2026-12-02 19:30",
+  "error": "could not stage the file: uguu: Expecting value: line 1 column 1 (char 0) | litterbox: <!doctype html><html lang=\"en\"><meta charset=\"UTF-8\"><meta content=\"nofollow,noarchive,noindex\" name=\"robots\"><title>500"
  },
  {
   "slot": "2026-12-03 12:30",
