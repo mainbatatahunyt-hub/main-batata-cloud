@@ -188,6 +188,8 @@ def main():
             if not v or v.get('status') != 'posted':
                 e['status'] = 'held'; e['note'] = f"video {e['after_slot']} is not posted yet"; bad += 1
                 msgs.append(f"⏸️ **Carousel held: {e['slot']} IST** · {e.get('title', '')}\nThe video it recaps ({e['after_slot']}) is not posted, so the carousel would point to a missing video. Post it from the Mac when ready."); continue
+        if os.environ.get('GITHUB_ACTIONS') and e.get('kind') != 'carousel' and now - when < timedelta(minutes=20):
+            print(f"{e['slot']}: reel left for the Mac poster for 20 min"); continue   # 2026-12-03: runners can't upload video
         if now - when > timedelta(hours=6):
             e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1
             msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue
