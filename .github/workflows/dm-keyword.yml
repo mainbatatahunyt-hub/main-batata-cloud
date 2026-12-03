@@ -1,0 +1,31 @@
+# Comment keyword (PILOT / TRAIN) → private DM with the free checklist. Every 5 minutes, in GitHub's cloud.
+name: dm-keyword
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dm-keyword
+  cancel-in-progress: false
+jobs:
+  dm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Answer keyword comments
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python3 dm_cloud.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "main-batata-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dm-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dm state $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push && exit 0; sleep 5; done

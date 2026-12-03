@@ -1,0 +1,29 @@
+{
+ "_note": "Comment-keyword → private DM (owner asked 2026-12-02: 'set this comment thing'). live=false = test mode: lists matches, sends nothing. The owner approves the texts in chat before live=true.",
+ "live": true,
+ "public_reply": true,
+ "keywords": [
+  {
+   "keyword": "PILOT",
+   "match": [
+    "pilot",
+    "पायलट",
+    "pailot"
+   ],
+   "public_reply_text": "Aapko DM bhej diya hai. Inbox check kar lijiye, aur follow karke support kijiye. Shukriya!",
+   "dm": "Namaste! ✈️ Ye rahi aapki PEHLI FLIGHT CHECKLIST, Main Batata Hoon ki taraf se:\n\n1. Ticket + original photo ID (Aadhaar / PAN / Passport) saath rakho.\n2. Web check-in pehle kar lo, boarding pass phone mein save.\n3. Airport jaldi pahuncho: airline ka reporting time ticket pe likha hota hai, usse pehle.\n4. Power bank sirf CABIN bag mein. Check-in bag mein nahi, aur flight mein usse charging bhi nahi.\n5. Cabin bag mein liquid: har bottle 100 ml tak.\n6. Security pe laptop, phone, power bank tray mein alag rakho.\n7. Boarding gate departure se pehle band ho jaata hai. Gate number dekh ke jaldi pahuncho.\n8. Takeoff / landing pe kaan band? Kuch nigalo ya jamhaai lo, kaan khul jaayenge.\n\nPilot Ki Diary ke saare parts 👉 profile pe. Follow karo, roz shaam 7:30 naya part! 🥔"
+  },
+  {
+   "keyword": "TRAIN",
+   "match": [
+    "train",
+    "ट्रेन",
+    "tren",
+    "trein"
+   ],
+   "public_reply_text": "Aapko DM bhej diya hai. Inbox check kar lijiye, aur follow karke support kijiye. Shukriya!",
+   "dm": "Namaste! 🚆 Ye rahi aapki TRAIN SAFAR CHECKLIST, Main Batata Hoon ki taraf se:\n\n1. Tatkal booking: AC ke liye 10 baje, non-AC ke liye 11 baje, safar se ek din pehle.\n2. Train 3 ghante se zyada late, aur aapne safar nahi kiya? Train chhootne se pehle TDR bharo, poora kiraya wapas.\n3. Chart banne ke baad bhi e-ticket waiting mein? Ticket apne aap cancel, paisa wapas aata hai.\n4. RAC matlab: ek berth do logon mein, par safar kar sakte ho.\n5. Original photo ID saath rakho, e-ticket ka SMS bhi chalega.\n6. Bina wajah chain kheenchi? Jurmana ya jail ho sakti hai.\n\nTrain aur plane ke aise raaz roz 👉 follow karo @main.batata.hun 🥔"
+  }
+ ],
+ "_approved": "owner approved DM + public reply text 2026-12-02 22:0x (\"Approve, go live\") · TRAIN keyword + DM approved 2026-12-02 (\"yes post them and set up all\")"
+}
