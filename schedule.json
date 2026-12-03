@@ -189,9 +189,10 @@
   "video_asset": "video-ig.mp4",
   "cover_asset": "cover.jpg",
   "caption": "Ghane kohre mein loco pilot ko signal dikhta hi nahi, phir bhi train kaise chalti hai?\n\nEngine mein ek chhota GPS dabba lagta hai, Fog Safety Device. Yeh pehle hi bata deta hai ki aage signal hai, phaatak hai ya speed limit.\n\nTwist: aaj bhi ek chhota sa pataakha kaam aata hai. Detonator patri pe lagta hai aur engine ke chadhte hi dhamaka karta hai.\n\nDetails:\n• 2014 mein sirf 90 Fog Safety Device the, 2025 ke ant tak lagbhag 29,500.\n• Kohre mein maximum speed 75 km/h, woh bhi loco pilot ki samajh ke hisaab se.\n• Signal ke paas track pe choone ki safed line aur chamakdaar peeli-kaali pattiyaan lagti hain.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: aapki train kohre mein sabse zyada kitni late hui?\n\n#fog #train #indianrailways #hindifacts #mainbatatahoon",
-  "status": "scheduled",
+  "status": "failed",
   "folder": "2026-12-03-fog-train-fsd",
-  "yt": "https://youtube.com/shorts/HQoXoPSG4EE"
+  "yt": "https://youtube.com/shorts/HQoXoPSG4EE",
+  "error": "resumable upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
  },
  {
   "slot": "2026-12-03 19:30",
