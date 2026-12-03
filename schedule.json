@@ -192,7 +192,6 @@
   "status": "failed",
   "folder": "2026-12-03-fog-train-fsd",
   "yt": "https://youtube.com/shorts/HQoXoPSG4EE",
-  "mac_retry": "2026-12-03 14:11",
   "error": "resumable upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
  },
  {

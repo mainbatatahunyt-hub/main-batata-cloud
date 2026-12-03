@@ -35,13 +35,13 @@ def stage(e, key, asset=None):
     if (e.get('release'), asset) in STAGED: return STAGED[(e.get('release'), asset)]
     f = fetch(e, asset); errs = []
     # 3-hour host first (uguu.se); if it refuses the runner (seen 2026-12-02), a 1-hour litterbox link as backup
-    hosts = [('uguu', ['curl', '-sS', '-m', '300', '-F', f'files[]=@{f}', 'https://uguu.se/upload'], lambda o: json.loads(o)['files'][0]['url']),
-             ('litterbox', ['curl', '-sS', '-m', '300', '-F', 'reqtype=fileupload', '-F', 'time=1h', '-F', f'fileToUpload=@{f}', 'https://litterbox.catbox.moe/resources/internals/api.php'],
+    hosts = [('uguu', ['curl', '-4', '-sS', '-m', '300', '-F', f'files[]=@{f}', 'https://uguu.se/upload'], lambda o: json.loads(o)['files'][0]['url']),
+             ('litterbox', ['curl', '-4', '-sS', '-m', '300', '-F', 'reqtype=fileupload', '-F', 'time=1h', '-F', f'fileToUpload=@{f}', 'https://litterbox.catbox.moe/resources/internals/api.php'],
               lambda o: o.strip() if o.strip().startswith('https://') else (_ for _ in ()).throw(ValueError(o.strip()[:120])))]
     for name, cmd, parse in hosts:
         try:
             url = parse(subprocess.run(cmd, capture_output=True, text=True, timeout=600).stdout)
-            head = subprocess.run(['curl', '-sSIL', url], capture_output=True, text=True, timeout=60).stdout
+            head = subprocess.run(['curl', '-4', '-sSIL', url], capture_output=True, text=True, timeout=60).stdout
             if not re.search(r'^HTTP/\S+ 200', head, re.M): raise RuntimeError(f'not reachable: {url}')
             STAGED[(e.get('release'), asset)] = url; print(f'staged on {name}'); return url
         except Exception as x: errs.append(f'{name}: {str(x)[:140]}')
