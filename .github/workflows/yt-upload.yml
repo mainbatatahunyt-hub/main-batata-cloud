@@ -1,0 +1,32 @@
+# Uploads the owner-approved YouTube videos in yt-queue.json, scheduled to go public at their slot. Every 3 hours.
+name: yt-upload
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yt-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload due YouTube videos
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 yt_cloud.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "main-batata-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add yt-queue.json schedule.json
+          git diff --cached --quiet && exit 0
+          git commit -m "youtube state $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push && exit 0; sleep 7; done
+          exit 1
