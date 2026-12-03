@@ -42,4 +42,7 @@ jobs:
           git config user.name "main-batata-bot"
           git config user.email "actions@users.noreply.github.com"
           git add schedule.json
-          git diff --cached --quiet || (git commit -m "posting state $(date -u +%FT%TZ)" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "posting state $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push && exit 0; sleep 7; done
+          exit 1
