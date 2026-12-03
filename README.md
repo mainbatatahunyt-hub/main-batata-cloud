@@ -1,4 +1,4 @@
-# main-batata-cloud (private)
+# main-batata-cloud (public since 2026-12-03: no secrets in files; tokens live in repository secrets)
 Posts the Main Batata Hoon channel's approved Reels to Instagram at 12:30 and 19:30 IST, from GitHub's cloud, so the
 owner's Mac can be off. YouTube needs nothing here: videos are uploaded with a publish time and YouTube publishes them.
 

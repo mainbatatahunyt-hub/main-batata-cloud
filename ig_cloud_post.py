@@ -33,6 +33,11 @@ def stage(e, key, asset=None):
     asset = asset or e.get(key + '_asset')
     if not asset: return e.get(key + '_url')
     if (e.get('release'), asset) in STAGED: return STAGED[(e.get('release'), asset)]
+    repo = os.environ.get('GITHUB_REPOSITORY') or os.environ.get('GH_REPO') or 'mainbatatahunyt-hub/main-batata-cloud'
+    if e.get('release'):    # the repo is public (owner, 2026-12-03): Instagram fetches the release file straight from GitHub
+        url = f"https://github.com/{repo}/releases/download/{e['release']}/{asset}"
+        head = subprocess.run(['curl', '-4', '-sSIL', '-m', '60', url], capture_output=True, text=True).stdout
+        if re.search(r'^HTTP/\S+ 200', head, re.M): STAGED[(e.get('release'), asset)] = url; print(f'using GitHub link for {asset}'); return url
     f = fetch(e, asset); errs = []
     if FB_PAGE and FB_TOK and asset.lower().endswith(('.jpg', '.jpeg', '.png')):   # 2026-12-03: uguu offline, litterbox 403
         try:
@@ -94,9 +99,9 @@ def post(e):
     try: cov = stage(e, 'cover')
     except Exception as x: cov = None; print(f'cover not staged ({str(x)[:120]}); using the hook frame'); p['thumb_offset'] = '1200'
     if cov: p['cover_url'] = cov
-    try: cid = resumable(ig, e, p)                     # straight to Instagram, no outside host (2026-12-03)
+    try: p['video_url'] = stage(e, 'video'); cid = call('POST', f'{API}/{ig}/media', p)['id']     # public GitHub link
     except Exception as x:
-        print(f'direct upload failed ({str(x)[:160]}); trying a hosted link'); p['video_url'] = stage(e, 'video'); cid = call('POST', f'{API}/{ig}/media', p)['id']
+        print(f'hosted link failed ({str(x)[:160]}); uploading straight to Instagram'); p.pop('video_url', None); cid = resumable(ig, e, p)
     for _ in range(30):
         time.sleep(15); st = call('GET', f'{API}/{cid}', {'fields': 'status_code', 'access_token': TOK}).get('status_code')
         if st == 'FINISHED': break
@@ -143,9 +148,12 @@ def post_facebook(e):
         for i, x in enumerate(ids): p[f'attached_media[{i}]'] = json.dumps({'media_fbid': x})
         return 'https://www.facebook.com/' + fb('POST', f'{FB_PAGE}/feed', p)['id']
     st = fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'start', 'access_token': FB_TOK}); vid = st['video_id']
-    f = fetch(e, e['video_asset']); up = st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v26.0/{vid}'
-    res = subprocess.run(['curl', '-4', '-sS', '-m', '900', '-X', 'POST', up, '-H', f'Authorization: OAuth {FB_TOK}', '-H', 'offset: 0', '-H', f'file_size: {os.path.getsize(f)}', '--data-binary', f'@{f}'], capture_output=True, text=True)
-    if '"success":true' not in res.stdout.replace(' ', ''): raise RuntimeError('facebook upload: ' + (res.stdout or res.stderr)[:200])
+    up = st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v26.0/{vid}'
+    try: fb('POST', None, {}, headers={'Authorization': f'OAuth {FB_TOK}', 'file_url': stage(e, 'video')}, url=up)
+    except Exception:
+        f = fetch(e, e['video_asset'])
+        res = subprocess.run(['curl', '-4', '-sS', '-m', '900', '-X', 'POST', up, '-H', f'Authorization: OAuth {FB_TOK}', '-H', 'offset: 0', '-H', f'file_size: {os.path.getsize(f)}', '--data-binary', f'@{f}'], capture_output=True, text=True)
+        if '"success":true' not in res.stdout.replace(' ', ''): raise RuntimeError('facebook upload: ' + (res.stdout or res.stderr)[:200])
     fb('POST', f'{FB_PAGE}/video_reels', {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED', 'description': e['caption'][:5000], 'access_token': FB_TOK})
     return f'https://www.facebook.com/reel/{vid}'
 
@@ -188,8 +196,6 @@ def main():
             if not v or v.get('status') != 'posted':
                 e['status'] = 'held'; e['note'] = f"video {e['after_slot']} is not posted yet"; bad += 1
                 msgs.append(f"⏸️ **Carousel held: {e['slot']} IST** · {e.get('title', '')}\nThe video it recaps ({e['after_slot']}) is not posted, so the carousel would point to a missing video. Post it from the Mac when ready."); continue
-        if os.environ.get('GITHUB_ACTIONS') and e.get('kind') != 'carousel' and now - when < timedelta(minutes=20):
-            print(f"{e['slot']}: reel left for the Mac poster for 20 min"); continue   # 2026-12-03: runners can't upload video
         if now - when > timedelta(hours=6):
             e['status'] = 'missed'; e['note'] = f'not posted: runner was {now - when} late'; bad += 1
             msgs.append(f"⚠️ **Missed on Instagram: {e['slot']} IST** · {e.get('title', '')}\nGitHub's timer ran too late. On the Mac: `python3 slot_queue.py sync`, then post it with publish_ig.py.{yt}"); continue

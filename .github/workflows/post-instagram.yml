@@ -1,16 +1,9 @@
-# Posts the Main Batata Hoon Reel that is due (12:30 and 19:30 IST) from schedule.json. Runs in GitHub's cloud:
-# the owner's Mac can be off. Each slot has a backup run 25 min later (GitHub's timer can be late); posting is idempotent.
+# Posts the Main Batata Hoon posts that are due from schedule.json. Runs in GitHub's cloud: the owner's Mac can be off.
+# Checks every 10 minutes (GitHub's timer can be late); each post goes out once.
 name: post-instagram
 on:
   schedule:
-    - cron: "32 3 * * *"    # 09:02 IST (morning carousel)
-    - cron: "57 3 * * *"    # 09:27 IST (backup)
-    - cron: "2 5 * * *"     # 10:32 IST (extra slot for timely news videos)
-    - cron: "27 5 * * *"    # 10:57 IST (backup)
-    - cron: "2 7 * * *"     # 12:32 IST
-    - cron: "27 7 * * *"    # 12:57 IST (backup)
-    - cron: "2 14 * * *"    # 19:32 IST
-    - cron: "27 14 * * *"   # 19:57 IST (backup)
+    - cron: "*/10 * * * *"   # every 10 min (public repo: free); only due, approved posts are posted, once each
   workflow_dispatch:
     inputs:
       check_only:
