@@ -570,7 +570,7 @@
   "caption": "Bhaktiram naam ka ek ladka laakhon logon ka \"Bapa Sitaram\" kaise ban gaya? 🙏\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Comment mein likho \"Bapa Sitaram\" aur batao aap kahan se ho?\n\n#bapasitaram #bajrangdasbapa #spirituality #gyaan #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-10-bapa-sitaram",
-  "after_slot": "2026-12-10 19:30"
+  "after_slot": "2026-12-10 21:00"
  },
  {
   "slot": "2026-12-11 12:30",
@@ -622,7 +622,7 @@
   "caption": "Kya aap jaante hain, aapka phone plane gira sakta hai? Ya ye sirf darr hai?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Flight mode kabhi bhoole ho? Sach batao!\n\n#flightmode #airplanemode #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-11-flight-mode-myth",
-  "after_slot": "2026-12-11 19:30"
+  "after_slot": "2026-12-11 21:00"
  },
  {
   "slot": "2026-12-12 12:30",
@@ -674,7 +674,7 @@
   "caption": "Kya aap jaante hain, plane mein pehle apna mask, phir bachche ka? Ye selfish nahi, zaroori hai.\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Safety demo dhyaan se dekhte ho? Sach batao!\n\n#oxygenmask #flightsafety #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-12-oxygen-mask-yourself-first",
-  "after_slot": "2026-12-12 19:30"
+  "after_slot": "2026-12-12 21:00"
  },
  {
   "slot": "2026-12-13 12:30",
@@ -726,7 +726,7 @@
   "caption": "Kya aap jaante hain, turbulence se plane nahi girta, par log gir sakte hain?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Turbulence se dar lagta hai? Sach batao!\n\n#turbulence #flightsafety #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-13-turbulence-can-it-crash",
-  "after_slot": "2026-12-13 19:30"
+  "after_slot": "2026-12-13 21:00"
  },
  {
   "slot": "2026-12-14 12:30",
@@ -778,7 +778,7 @@
   "caption": "Kya aap jaante hain, har passenger plane pe saal mein lagbhag ek baar bijli girti hai?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Kabhi flight mein bijli dekhi?\n\n#lightningstrike #flightsafety #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-14-lightning-hits-plane",
-  "after_slot": "2026-12-14 19:30"
+  "after_slot": "2026-12-14 21:00"
  },
  {
   "slot": "2026-12-15 12:30",
@@ -793,6 +793,17 @@
  },
  {
   "slot": "2026-12-15 19:30",
+  "title": "Pankh khul raha hai?! 😱 Flaps ka asli sach (Airport Part 12)",
+  "release": "slot-20261215-1930-part12",
+  "video_asset": "video-ig.mp4",
+  "cover_asset": "cover.jpg",
+  "caption": "Window seat se dekha, pankh peeche se khul ke bada ho raha hai, aur dil bola: pankh toot raha hai kya? 😱\n\nKal ka jawaab: ye flaps hain, aur ye jaan boojh ke khulte hain.\nTakeoff aur landing pe plane dheere chalta hai, aur dheeme mein pankh ko kam lift milti hai.\nFlaps pankh ko thoda bada aur muda hua bana dete hain, isliye dheeme mein bhi zyada lift milti hai.\nLanding pe flaps aur zyada khulte hain: lift bhi aur rukawat (drag) bhi, jaise hawa ka brake.\nPankh ke aage bhi patti nikalti hai, use slats kehte hain. Upar cruise pe sab andar, pankh patla aur tez.\nChidiya bhi utarte waqt pankh phaila ke yahi karti hai.\n\nAirport ka Asli Sach: roz shaam 7:30 baje naya part. Part 13 kal 👉 follow karo.\n\nGuess karo: plane ki khidki ke kaanch mein chhota sa ched kyun hota hai? A: pressure ke liye, B: galti se. Comment mein A ya B likho. Jawaab Part 13 mein.\n\nPehli flight ki poori checklist chahiye? Comment mein PILOT likhiye, hum DM mein bhej denge.\n\n🔖 Save karo, agli baar window seat pe ye show miss mat karna.\n\n#mainbatatahoon #hindifacts #aviation #airplane #windowseat",
+  "status": "scheduled",
+  "folder": "2026-12-15-airport-part12-flaps",
+  "note": "funny CGI version, owner approved 2026-12-04 (\"Yes, schedule all 4\")"
+ },
+ {
+  "slot": "2026-12-15 21:00",
   "title": "Pilot aur co-pilot same khaana nahi khaate! Kyun? ✈️🍱",
   "release": "slot-20261215-1930",
   "video_asset": "video-ig.mp4",
@@ -800,7 +811,8 @@
   "caption": "Kya aap jaante hain, pilot aur co-pilot flight mein ek jaisa khaana nahi khaate?\n\nAgar khaana kharaab nikla, toh dono ka pet ek saath bigad sakta hai. Isliye captain ek dish leta hai, co-pilot doosri, taaki ek beemaar ho toh doosra plane sambhaal le.\n\nTwist: safety guide (SKYbrary) kehti hai, khaane ka samay bhi kam se kam aadha ghanta alag rakho.\n\nDetails:\n• Australia ki ATSB report (2010-2014): udaan mein pilot beemaar padne ki number one wajah, pet ki gadbad\n• Us report mein 113 baar flight crew udaan ke dauraan kaam karne laayak nahi raha\n• Zyaadatar jagah ye kaanoon nahi, har airline ka apna niyam hai\n\nSave kar lo, baad mein kaam aayega.\nComment karo: flight mein aapka favourite khaana kya hai?\n\n#pilotlife #pilot #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-15-pilot-different-meals",
-  "yt": "https://youtube.com/shorts/02sDzGvFXTE"
+  "yt": "https://youtube.com/shorts/02sDzGvFXTE",
+  "note": "moved from 19:30 for Airport Part 12 (owner 2026-12-04); YouTube time unchanged"
  },
  {
   "slot": "2026-12-16 09:00",
@@ -817,7 +829,7 @@
   "caption": "Kya aap jaante hain, pilot aur co-pilot flight mein ek jaisa khaana nahi khaate?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Flight mein aapka favourite khaana?\n\n#pilotlife #pilot #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-15-pilot-different-meals",
-  "after_slot": "2026-12-15 19:30"
+  "after_slot": "2026-12-15 21:00"
  },
  {
   "slot": "2026-12-16 12:30",
@@ -832,6 +844,17 @@
  },
  {
   "slot": "2026-12-16 19:30",
+  "title": "Plane ki khidki mein ched kyun? 🕳️ Breather hole (Airport Part 13)",
+  "release": "slot-20261216-1930-part13",
+  "video_asset": "video-ig.mp4",
+  "cover_asset": "cover.jpg",
+  "caption": "Khidki ke kaanch mein chhota sa ched dekha, aur socha kisi ne drill kar diya kya? 🕳️\n\nKal ka jawaab: pressure ke liye. Ye ched jaan boojh ke hai, isse breather hole kehte hain.\nPlane ki khidki mein ek nahi, teen parat hoti hain.\nBahar wali sabse mazboot hai, cabin ke pressure ka bojh wahi uthaati hai.\nBeech wali backup hai, agar bahar wali ko kuch ho jaaye.\nChed beech wali parat mein hota hai: beech ki khaali jagah cabin jitne pressure pe rehti hai, isliye saara bojh bahar wali pe aata hai aur beech wali taaza backup rehti hai.\nBonus: ye ched nami bahar nikaalta hai, isliye kaanch pe bhaap ya baraf nahi jamti aur aapki photo saaf aati hai.\nAndar wali patli parat sirf scratch pane hai, aapke haathon aur kharochon se khidki ko bachaati hai.\n\nAirport ka Asli Sach: roz shaam 7:30 baje naya part. Part 14 kal 👉 follow karo.\n\nGuess karo: emergency exit wali seat pe kaun nahi baith sakta? A: bachche, B: lambe log. Comment mein A ya B likho. Jawaab Part 14 mein.\n\nPehli flight ki poori checklist chahiye? Comment mein PILOT likhiye, hum DM mein bhej denge.\n\n🔖 Save karo, agli flight mein ched dhoondh ke dost ko dikhana.\n\n#mainbatatahoon #hindifacts #aviation #airplane #planewindow",
+  "status": "scheduled",
+  "folder": "2026-12-16-airport-part13-window-hole",
+  "note": "funny CGI version, owner approved 2026-12-04 (\"Yes, schedule all 4\")"
+ },
+ {
+  "slot": "2026-12-16 21:00",
   "title": "Beech flight mein plane ka darwaza khol diya toh? 8 TONNE ka raaz! ✈️😱",
   "release": "slot-20261216-1930",
   "video_asset": "video-ig.mp4",
@@ -839,7 +862,8 @@
   "caption": "Kya aap jaante hain, oonchai pe plane ka darwaza koi khol hi nahi sakta?\n\nCabin mein hawa dabakar bhari jaati hai, andar ka dabaav baahar se lagbhag 8 psi zyaada. Darwaze pe andar se lagbhag 8 ton ka dhakka lagta hai, itna koi insaan nahi kheench sakta.\n\nTwist: zameen ke paas ye dabaav lagbhag khatm ho jaata hai. 2023 mein Korea mein landing se pehle ek yaatri ne darwaza khol diya tha.\n\nDetails:\n• Darwaza lagbhag 1.5 m² ka (A320 ka passenger door)\n• 8 psi × 1.5 m² = lagbhag 8 ton ka zor\n• Ye plug door hai: khulne ke liye pehle andar aata hai, aur dabaav use frame mein dabaye rakhta hai\n• Korea wala case: Asiana A321, Daegu, May 2023, zameen se lagbhag 200 m upar; plane safe utra\n\nSave kar lo, baad mein kaam aayega.\nComment karo: kabhi emergency exit wali seat pe baithe ho?\n\n#planedoor #emergencyexit #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-16-plane-door-mid-air",
-  "yt": "https://youtube.com/shorts/mrPgONVUq8A"
+  "yt": "https://youtube.com/shorts/mrPgONVUq8A",
+  "note": "moved from 19:30 for Airport Part 13 (owner 2026-12-04); YouTube time unchanged"
  },
  {
   "slot": "2026-12-17 09:00",
@@ -856,7 +880,7 @@
   "caption": "Kya aap jaante hain, oonchai pe plane ka darwaza koi khol hi nahi sakta?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Kabhi emergency exit wali seat pe baithe ho?\n\n#planedoor #emergencyexit #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-16-plane-door-mid-air",
-  "after_slot": "2026-12-16 19:30"
+  "after_slot": "2026-12-16 21:00"
  },
  {
   "slot": "2026-12-17 12:30",
@@ -871,6 +895,17 @@
  },
  {
   "slot": "2026-12-17 19:30",
+  "title": "Exit seat lene se pehle ye dekho 🚪 (Airport Part 14)",
+  "release": "slot-20261217-1930-part14",
+  "video_asset": "video-ig.mp4",
+  "cover_asset": "cover.jpg",
+  "caption": "Extra paise de ke legroom wali seat li, aur air hostess ne aake interview le liya? 📋\n\nKyunki ye emergency exit wali row hai. Emergency mein ye darwaza kholna aapka kaam ban jaata hai.\nYe darwaza halka nahi hai, lagbhag 15 kilo. Haath se uthao aur bahar phenko 🏋️\nIsliye yahan bachche, god mein baby wale, aur jinhe khud madad chahiye, wo nahi baith sakte. Jo instructions na samjhe ya madad se mana kare, wo bhi nahi.\nCrew poochti hai \"madad karoge?\" aur \"haan\" bolna zaroori hai.\nYe seat aksar peeche nahi jhukti, aur bag paas mein nahi, upar bin mein rakhna padta hai, taaki raasta khula rahe.\n\nAirport ka Asli Sach: roz shaam 7:30 baje naya part. Part 15 kal 👉 follow karo.\n\nGuess karo: life jacket plane ke andar kyun nahi phulaani? A) fatt jaayega 💥 B) chhat se chipkoge ⬆️. Comment mein A ya B likho. Jawaab Part 15 mein.\n\nPehli flight ki poori checklist chahiye? Comment mein PILOT likhiye, hum DM mein bhej denge.\n\n🔖 Save karo, agli baar exit seat lo to apni duty yaad rakhna.\n\n#mainbatatahoon #hindifacts #aviation #flightsafety #exitrow",
+  "status": "scheduled",
+  "folder": "2026-12-17-airport-part14-exit-row",
+  "note": "funny CGI version, owner approved 2026-12-04 (\"Yes, schedule all 4\")"
+ },
+ {
+  "slot": "2026-12-17 21:00",
   "title": "Plane ke peeche safed lakeer DHUAAN nahi hai! Toh kya hai? ✈️❄️",
   "release": "slot-20261217-1930",
   "video_asset": "video-ig.mp4",
@@ -878,7 +913,8 @@
   "caption": "Kya aap jaante hain, plane ke peeche ki safed lakeer dhuaan nahi, barf hai?\n\nEngine mein 1 kilo fuel jalta hai toh lagbhag sava kilo paani ki bhaap banti hai. Upar ki thandi hawa mein ye bhaap fauran barf ban jaati hai, bilkul sardi mein munh ki bhaap jaisi.\n\nTwist: hawa sookhi ho toh lakeer fauran gaayab, nami ho toh ghanton tikti hai.\n\nDetails:\n• Upar hawa minus 40 °C se bhi thandi hoti hai\n• Is lakeer ko contrail kehte hain: barf ke crystal ka patla baadal\n• \"Chemtrail\"? 2016 ke survey mein 77 vaigyanikon mein se 76 ko koi saboot nahi mila\n\nSave kar lo, baad mein kaam aayega.\nComment karo: aapke shehar ke upar ye lakeer dikhti hai? Shehar ka naam likho!\n\n#contrails #chemtrails #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-17-contrails-not-smoke",
-  "yt": "https://youtube.com/shorts/AkRE8_Ttfl0"
+  "yt": "https://youtube.com/shorts/AkRE8_Ttfl0",
+  "note": "moved from 19:30 for Airport Part 14 (owner 2026-12-04); YouTube time unchanged"
  },
  {
   "slot": "2026-12-18 09:00",
@@ -895,7 +931,7 @@
   "caption": "Kya aap jaante hain, plane ke peeche ki safed lakeer dhuaan nahi, barf hai?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Aapke shehar ke upar ye lakeer dikhti hai? Shehar ka naam likho!\n\n#contrails #chemtrails #aviation #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-17-contrails-not-smoke",
-  "after_slot": "2026-12-17 19:30"
+  "after_slot": "2026-12-17 21:00"
  },
  {
   "slot": "2026-12-18 12:30",
@@ -910,6 +946,17 @@
  },
  {
   "slot": "2026-12-18 19:30",
+  "title": "Life jacket ki ye galti mat karna ⚠️ (Airport Part 15)",
+  "release": "slot-20261218-1930-part15",
+  "video_asset": "video-ig.mp4",
+  "cover_asset": "cover.jpg",
+  "caption": "Safety demo mein sab so jaate hain 😴 par ye ek line yaad rakhna, ye zaroori hai.\n\nKal ka jawaab: B! Life jacket plane ke andar mat phulaana.\nPlane mein paani bhara to phula hua jacket aapko chhat ki taraf dhakelega, aur aap neeche jhuk ke darwaze tak nahi pahunch paoge.\nIsliye pehle darwaze tak pahuncho, bahar niklo, phir laal tab kheencho. Gas se jacket phool jaata hai.\nKam phoola? Jacket pe ek nali hai, munh se hawa bharo.\nLight paani lagte hi jal jaati hai, taaki raat mein bachaav wale aapko dhoondh sakein. Aur seeti bhi hai: cheekhne se achha seeti bajao 📣\n\nAirport ka Asli Sach: roz shaam 7:30 baje naya part. Part 16 kal 👉 follow karo.\n\nGuess karo: raat mein pilot ko runway kaise dikhta hai? A) roshni ki line ✨ B) pilot ka torch 🔦. Comment mein A ya B likho. Jawaab Part 16 mein.\n\nPehli flight ki poori checklist chahiye? Comment mein PILOT likhiye, hum DM mein bhej denge.\n\n🔖 Save karo, aur us dost ko bhejo jo demo mein phone chalata hai.\n\n#mainbatatahoon #hindifacts #aviation #flightsafety #lifejacket",
+  "status": "scheduled",
+  "folder": "2026-12-18-airport-part15-life-jacket",
+  "note": "funny CGI version, owner approved 2026-12-04 (\"Yes, schedule all 4\")"
+ },
+ {
+  "slot": "2026-12-18 21:00",
   "title": "Bank locker se chori? Bank ko 100 guna kiraya dena padega! 🏦",
   "release": "slot-20261218-1930",
   "video_asset": "video-ig.mp4",
@@ -917,7 +964,8 @@
   "caption": "Kya aap jaante hain, bank locker se chori hui, toh bank ko kiraye ka 100 guna dena padega?\n\nAag, chori, dakaiti, imaarat girna ya bank staff ka fraud, toh bank zimmedaar. Misaal: saal ka kiraya ₹3,000, toh bank dega ₹3 lakh.\n\nTwist: locker mein ₹20 lakh ka sona ho, phir bhi niyam se ₹3 lakh hi.\n\nDetails:\n• RBI ka niyam: circular 18 Aug 2021, laagu 1 Jan 2022 (ab RBI Directions 2025 mein bhi yahi)\n• Zimmedari = locker ke saal ke kiraye ka 100 guna (kiraya bank, branch aur locker size pe nirbhar)\n• Baadh, bhookamp jaisi kudrati aafat mein bank zimmedaar nahi\n• Bank ko pata nahi locker mein kya hai, aur wo saamaan ka beema bhi nahi karta\n(Niyam ki jaankari, salah nahi.)\n\nSave kar lo, baad mein kaam aayega.\nComment karo: aapke locker ka saal ka kiraya kitna hai?\n\n#banklocker #rbi #personalfinance #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-18-bank-locker-theft-rbi",
-  "yt": "https://youtube.com/shorts/rpmxY-mV-tI"
+  "yt": "https://youtube.com/shorts/rpmxY-mV-tI",
+  "note": "moved from 19:30 for Airport Part 15 (owner 2026-12-04); YouTube time unchanged"
  },
  {
   "slot": "2026-12-19 09:00",
@@ -934,7 +982,7 @@
   "caption": "Kya aap jaante hain, bank locker se chori hui, toh bank ko kiraye ka 100 guna dena padega?\n\nSwipe karo, poori baat 5 slides mein.\nFull video profile pe hai.\n\nSave kar lo, baad mein kaam aayega.\nComment karo: Aapke locker ka saal ka kiraya kitna hai?\n\n#banklocker #rbi #personalfinance #hindifacts #mainbatatahoon",
   "status": "scheduled",
   "folder": "2026-12-18-bank-locker-theft-rbi",
-  "after_slot": "2026-12-18 19:30"
+  "after_slot": "2026-12-18 21:00"
  },
  {
   "slot": "2026-12-19 12:30",
