@@ -13,9 +13,12 @@
    "mainbatatahoon",
    "airport"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "set",
+  "yt": "https://youtube.com/shorts/9kwXXW1LS7Y",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-11 19:30",
@@ -30,9 +33,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "set",
+  "yt": "https://youtube.com/shorts/8ZZVK7F8AtY",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-12 19:30",
@@ -47,9 +53,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/DF9KvnLNMAw",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-13 19:30",
@@ -64,9 +73,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/fayQ8cJ1n6c",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-14 19:30",
@@ -81,9 +93,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/0jJbs-ohQZE",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-17 19:30",
@@ -98,9 +113,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/AkRE8_Ttfl0",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-18 12:30",
@@ -115,9 +133,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/EwNKWx2EcOA",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-18 19:30",
@@ -132,9 +153,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/rpmxY-mV-tI",
+  "uploaded_at": "2026-12-04 09:54"
  },
  {
   "slot": "2026-12-19 12:30",
@@ -149,9 +173,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/xCcM0TXI3P8",
+  "uploaded_at": "2026-12-04 09:55"
  },
  {
   "slot": "2026-12-20 12:30",
@@ -166,9 +193,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/pxMYZSTV6ig",
+  "uploaded_at": "2026-12-04 09:55"
  },
  {
   "slot": "2026-12-21 12:30",
