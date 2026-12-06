@@ -413,9 +413,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/WP6cidGh_0A",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-26 12:30",
@@ -430,9 +433,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/9qN0RysTQoM",
+  "uploaded_at": "2026-12-06 09:33"
  },
  {
   "slot": "2026-12-27 12:30",
@@ -447,9 +453,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/omSex-gKuJM",
+  "uploaded_at": "2026-12-06 09:33"
  },
  {
   "slot": "2026-12-19 19:30",
@@ -464,9 +473,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/zxRTbkkeOGo",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-20 19:30",
@@ -481,9 +493,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/En5XyNHAauM",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-21 19:30",
@@ -498,9 +513,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/zgb8eZINaNI",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-22 19:30",
@@ -515,9 +533,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/Ng7RfZBm6TA",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-23 19:30",
@@ -532,9 +553,12 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/f4K7_fe0ccg",
+  "uploaded_at": "2026-12-06 09:32"
  },
  {
   "slot": "2026-12-24 19:30",
@@ -549,8 +573,11 @@
    "hindifacts",
    "mainbatatahoon"
   ],
-  "status": "pending",
+  "status": "uploaded",
   "video_asset": "video.mp4",
-  "cover_asset": "cover.jpg"
+  "cover_asset": "cover.jpg",
+  "thumbnail": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"The user has uploaded too many thumbnails recently. Please try the reque",
+  "yt": "https://youtube.com/shorts/JnVmEzrbhUg",
+  "uploaded_at": "2026-12-06 09:32"
  }
 ]
